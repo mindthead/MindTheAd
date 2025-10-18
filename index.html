@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MindTheAd</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+* {margin:0; padding:0; box-sizing:border-box;}
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: #FFD700;
+    background-color: #0a0a0a;
+    background-image: url('https://www.transparenttextures.com/patterns/asfalt-dark.png');
+    scroll-behavior: smooth;
+    overflow-x:hidden;
+}
+
+/* Header */
+header {
+    position: fixed;
+    top:0;
+    width:100%;
+    background: rgba(17,17,17,0.95);
+    padding:20px 0;
+    text-align:center;
+    z-index:100;
+}
+header h1 {font-size:2.5em; display:inline-block; margin-right:30px;}
+nav a {
+    margin: 0 10px;
+    text-decoration:none;
+    font-weight:bold;
+    color:#FFD700;
+    padding:5px 12px;
+    border-radius:12px;
+    transition:0.3s;
+}
+nav a.active { background: #FFD700; color:#111; }
+nav a:hover {transform:scale(1.1); color:#FFD700;}
+
+/* Sections */
+section {
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:50px 20px;
+    text-align:center;
+    background: radial-gradient(circle at top left, #222, #111, #0a0a0a);
+    position: relative;
+}
+section:nth-child(even) {
+    background: radial-gradient(circle at bottom right, #333, #111, #0a0a0a);
+}
+
+/* Headings & text */
+h2 {font-size:2.5em; margin-bottom:20px;}
+p {max-width:700px; line-height:1.6; font-size:1.1em;}
+
+/* Videos */
+iframe {
+    width:100%;
+    max-width:700px;
+    height:400px;
+    margin-top:20px;
+    border: 3px solid #FFD700;
+}
+
+/* Social icons */
+.social-icons {
+    display:flex;
+    justify-content:center;
+    margin-top:20px;
+}
+.social-icons a {
+    margin: 0 15px;
+    transition:0.3s;
+}
+.social-icons a img {width:40px; height:40px;}
+.social-icons a:hover img {transform:scale(1.2); filter: brightness(2);}
+
+/* Scroll animation */
+.fade-in {opacity:0; transform:translateY(50px); transition:all 1s ease-out;}
+.fade-in.visible {opacity:1; transform:translateY(0);}
+
+/* Down & Up arrows */
+.down-arrow, .up-arrow {
+    position:absolute;
+    bottom:20px;
+    font-size:3em;
+    cursor:pointer;
+    color:rgba(255,255,255,0.7);
+    animation: bounce 2s infinite;
+    transition:0.3s;
+    left:50%;
+    transform:translateX(-50%);
+}
+.up-arrow {bottom:auto; top:80px;}
+.down-arrow:hover, .up-arrow:hover {color:#FFD700; transform:translateX(-50%) scale(1.2);}
+@keyframes bounce {
+    0%,20%,50%,80%,100% {transform:translateX(-50%) translateY(0);}
+    40% {transform:translateX(-50%) translateY(-15px);}
+    60% {transform:translateX(-50%) translateY(-7px);}
+}
+
+/* Read more */
+#fullText {display:none; margin-top:15px; text-align:left; max-width:700px; line-height:1.5;}
+.read-more-btn {margin-top:15px; padding:8px 15px; background:#FFD700; color:#111; border:none; border-radius:8px; cursor:pointer; transition:0.3s;}
+.read-more-btn:hover {background:#ffcc00; transform:scale(1.05);}
+
+/* Charts */
+canvas {max-width:700px; margin:25px auto; display:block; background:rgba(255,255,255,0.05); border-radius:10px; padding:10px;}
+.tooltip {font-size:0.9em; background:rgba(0,0,0,0.7); color:#FFD700; padding:3px 6px; border-radius:4px;}
+
+/* Footer */
+footer {background:#111; padding:20px; text-align:center;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>MindTheAd</h1>
+<nav>
+<a href="#home" class="active">Home</a>
+<a href="#about">About</a>
+<a href="#videos">Videos</a>
+<a href="#polls">Polls</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<main>
+<section id="home" class="fade-in">
+<h2>Welcome to MindTheAd!</h2>
+<p>Discover the hidden world behind advertising and social media. Explore how ads are designed to capture attention and influence people.</p>
+<div class="down-arrow" onclick="scrollNext('about')">&#8595;</div>
+</section>
+
+<section id="about" class="fade-in">
+<h2>About Me</h2>
+<p>Hi, I'm a 15-year-old full of ambition, passionate about marketing, advertising, and social media. I love understanding why ads are designed the way they are and how they affect people. Through MindTheAd, I want to share my insights, learn constantly, and inspire others to see the world of advertising differently. My goal is to keep growing, exploring creative projects, and eventually use these skills to make meaningful contributions in marketing and media.</p>
+<div class="down-arrow" onclick="scrollNext('videos')">&#8595;</div>
+</section>
+
+<section id="videos" class="fade-in">
+<h2>Videos</h2>
+<p>Check out my latest video analyses:</p>
+<iframe src="https://www.youtube.com/embed/GA7zIEojr4c" allowfullscreen></iframe>
+<div class="down-arrow" onclick="scrollNext('polls')">&#8595;</div>
+</section>
+
+<section id="polls" class="fade-in">
+<h2>Polls & Surveys</h2>
+<p>Have you ever been bored and decided to sit down and scroll on Instagram for a bit? You scroll through videos, and suddenly an hour has passed. This is scroll addiction, an endless loop you can't seem to break. Let's break down how social media affects us and why we stay stuck in this vicious cycle for so long.</p>
+
+<p id="fullText">
+First of all, the app isn't your enemy, but it is designed to keep you inside. As we scroll, our brain treats every new post as a small reward. Dopamine is released — the same chemical that activates when something exciting or unpredictable happens. This variable reward system is what social media exploits perfectly: you never know if the next scroll will show something boring or something brilliantly interesting. It's this uncertainty that keeps us hooked. A 2023 study found that among 12–17-year-olds in the U.S., 50.4% spend more than 4 hours daily on screens, and 22.8% spend 3 hours a day. Think about how many of those four hours started with “I'll just check my friends’ posts for five minutes.”
+<br><br>
+Another factor is how much social media influences us. When we open an app and see that those we follow are on a perfect vacation, posted a great assignment, or are just reading in a café — it can crush our self-esteem and self-worth. If a teen is in a bad mood and sees everyone else happy on social media, they might think only they have a bad life while everyone else only has the good parts. Obviously, no one is going to post that a math test went badly or that their pet died. What we see on social media is mostly a mask. A mask people wear to hide the bad sides. On these platforms, you can't fully be yourself. Trends must be followed, your profile must be perfect, but many people can't show themselves honestly. This is what gradually breaks down our sense of self and turns us into a false, suppressed version of ourselves.
+<br><br>
+A 2025 study found that 37% of teenagers spend more than 5 hours a day on social media, and 14% spend 4-5 hours daily. Girls spend an average of 5.3 hours, while boys spend 4.4 hours daily. The study highlights that compared to boys, girls are particularly at risk: high social media use is linked to greater internal emotional struggles, body image issues, and psychological difficulties among young girls.
+<br><br>
+Another 2025 study, which followed over 4,000 teens, found that those who use social media addictively are two to three times more likely to experience depressive symptoms and self-harming thoughts. The research emphasizes that it’s not the amount of time spent on screens, but the addictive nature and its impact on real life that matters.
+<br><br>
+This leads to FOMO (Fear Of Missing Out) — the fear of being left out. This marketing trick is used often by big companies because people are most influenced through their emotions. In today’s world, where everything happens on social media, it’s unimaginable for a teen to miss out on something. No one wants to miss a good experience and feel left out. That’s why they follow trends, buy the most popular clothes, and try the newest restaurants… Social media exploits this perfectly. Take Instagram, for example: every story lasts exactly 24 hours, then disappears. This forces teens to open the app daily to see what others have posted. This is how the vicious cycle starts again, keeping you stuck in the app and wasting your valuable time.
+</p>
+
+<button class="read-more-btn" onclick="toggleRead()">Read More</button>
+
+<canvas id="myChart"></canvas>
+
+<div class="down-arrow" onclick="scrollNext('contact')">&#8595;</div>
+</section>
+
+<section id="contact" class="fade-in">
+<h2>Contact / Social Media</h2>
+<div class="social-icons">
+<a href="https://www.instagram.com/mind_the_ad/?__pwa=1" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram"></a>
+<a href="https://www.youtube.com/@MindTheAd1" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="YouTube"></a>
+</div>
+<div class="up-arrow" onclick="scrollNext('home')">&#8593;</div>
+</section>
+
+</main>
+
+<footer>
+<p>&copy; 2025 MindTheAd</p>
+</footer>
+
+<script>
+// Scroll animáció
+const faders = document.querySelectorAll('.fade-in');
+const appearOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+const appearOnScroll = new IntersectionObserver(function(entries, observer){
+    entries.forEach(entry => {
+        if(!entry.isIntersecting) return;
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+    });
+}, appearOptions);
+faders.forEach(fader => { appearOnScroll.observe(fader); });
+
+// Kiemelt menüpont
+const sections = document.querySelectorAll('section');
+const navLinks = document.querySelectorAll('nav a');
+window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+        const sectionTop = section.offsetTop - 80;
+        if(pageYOffset >= sectionTop) {
+            current = section.getAttribute('id');
+        }
+    });
+    navLinks.forEach(link => {
+        link.classList.remove('active');
+        if(link.getAttribute('href') === '#' + current) { link.classList.add('active'); }
+    });
+});
+
+// Down & Up arrow scroll
+function scrollNext(id) {
+    const target = document.getElementById(id);
+    target.scrollIntoView({behavior:'smooth'});
+}
+
+// Read more
+function toggleRead() {
+    const full = document.getElementById('fullText');
+    const btn = document.querySelector('.read-more-btn');
+    if(full.style.display === 'block') { full.style.display='none'; btn.textContent='Read More'; }
+    else { full.style.display='block'; btn.textContent='Read Less'; }
+}
+
+// Chart.js
+const ctx = document.getElementById('myChart').getContext('2d');
+const myChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['12-17 yo 50.4%', '12-17 yo 22.8%', 'Girls 5.3h', 'Boys 4.4h'],
+        datasets: [{
+            label: 'Screen Time / Usage',
+            data: [50.4, 22.8, 5.3, 4.4],
+            backgroundColor: 'rgba(255,215,0,0.5)',
+            borderColor: 'rgba(255,215,0,1)',
+            borderWidth: 1
+        }]
+    },
+    options: {
+        responsive:true,
+        plugins: {
+            tooltip: {enabled:true, mode:'index'},
+            legend:{display:false}
+        },
+        scales: {
+            y:{beginAtZero:true, title:{display:true,text:'Hours / %'}}
+        }
+    }
+});
+</script>
+</body>
+</html>
